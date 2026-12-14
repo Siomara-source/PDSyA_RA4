@@ -1,12 +1,13 @@
 package Presentacion;
 
 import Controlador.CtrlLogin;
+import Util.Tema;
 import javax.swing.JOptionPane;
 
 /** VISTA del inicio de sesión: solo dibuja y delega los eventos en CtrlLogin. */
 public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogin {
 
- private final CtrlLogin ctrl = new CtrlLogin(this);   // CONTROLADOR
+    private final CtrlLogin ctrl = new CtrlLogin(this);   // CONTROLADOR
     private javax.swing.Timer timerBloqueo;
     private int segundosRestantes = 0;
     private char echoPorDefecto;
@@ -18,8 +19,9 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
         echoPorDefecto = txtClave.getEchoChar();
         lblMensaje.setForeground(new java.awt.Color(190, 30, 30));
         lblMensaje.setText(" ");
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
+        lblTitulo.setForeground(Tema.AZUL_OSCURO);
     }
-
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -38,7 +40,6 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
         setTitle("Bidones de Agua - Iniciar sesión");
         setResizable(false);
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI Emoji", 3, 18)); // NOI18N
         lblTitulo.setText("Iniciar Sesión");
 
         jLabel1.setText("Usuario:");
@@ -51,7 +52,6 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
 
         jLabel2.setText("Contraseña:");
 
-        chkMostrar.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
         chkMostrar.setText("Mostrar Contraseña");
         chkMostrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -59,7 +59,6 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
             }
         });
 
-        btnIngresar.setBackground(new java.awt.Color(153, 204, 255));
         btnIngresar.setText("Ingresar");
         btnIngresar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -71,50 +70,52 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(chkMostrar)
-                            .addComponent(txtClave, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(40, 40, 40))
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(40, 40, 40)
-                        .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 267, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(113, 113, 113)
-                        .addComponent(btnIngresar))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(26, 26, 26)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel1))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(txtClave, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(173, 173, 173)
+                                        .addComponent(lblTitulo))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(40, 40, 40)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel2)
+                                            .addComponent(jLabel1)
+                                            .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 267, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(20, 20, 20))
+                            .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(chkMostrar)
+                                .addGap(57, 57, 57)))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(165, 165, 165)
+                            .addComponent(btnIngresar))))
+                .addContainerGap(82, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
                 .addComponent(lblTitulo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel1)
-                .addGap(2, 2, 2)
-                .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(31, 31, 31)
-                .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
+                .addComponent(jLabel2)
+                .addGap(12, 12, 12)
                 .addComponent(txtClave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(chkMostrar)
                 .addGap(32, 32, 32)
                 .addComponent(btnIngresar)
                 .addGap(18, 18, 18)
-                .addComponent(lblMensaje))
+                .addComponent(lblMensaje)
+                .addContainerGap(46, Short.MAX_VALUE))
         );
 
         pack();
@@ -132,11 +133,11 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
         txtClave.setEchoChar(chkMostrar.isSelected() ? (char) 0 : echoPorDefecto);
     }//GEN-LAST:event_chkMostrarActionPerformed
 
-        
-     private void iniciarSesion() {
+    private void iniciarSesion() {
         ctrl.iniciarSesion(txtUsuario.getText().trim(), txtClave.getPassword());
     }
-     
+
+    // ===== Implementación de CtrlLogin.IVistaLogin =====
     @Override
     public void mostrarError(String mensaje) {
         lblMensaje.setText("<html><div style='text-align:center;width:240px'>" + mensaje + "</div></html>");
@@ -212,8 +213,13 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
         return JOptionPane.showConfirmDialog(this, mensaje, titulo, JOptionPane.YES_NO_OPTION)
                 == JOptionPane.YES_OPTION;
     }
-    
+
     public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -230,7 +236,9 @@ public class FrmLogin extends javax.swing.JFrame implements CtrlLogin.IVistaLogi
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(FrmLogin.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        
+        //</editor-fold>
+
+        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new FrmLogin().setVisible(true);
